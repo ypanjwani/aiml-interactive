@@ -1,0 +1,73 @@
+{
+  "next_id": 5,
+  "articles": [
+    {
+      "id": 1,
+      "slug": "probability",
+      "title": "Probability",
+      "description": "Probability always felt like a wall of formulas to me.\r\n\r\nP(A|B), E[X], PDFs, CDFs... I could memorize them, but I couldn't see them.\r\n\r\nI wanted something where you could poke the math and watch it respond. Couldn't find one, so I made it.",
+      "github_url": "https://ypanjwani.github.io/Probability-Explainer/",
+      "category": "ML maths",
+      "tags": [
+        "probability",
+        "ai/ml",
+        "maths",
+        "stats"
+      ],
+      "thumbnail": "/static/thumbnails/1.png",
+      "thumbnail_source": "upload",
+      "preview": "/static/previews/1.gif",
+      "status": "published",
+      "created_at": "2026-12-14T03:39:43Z",
+      "updated_at": "2026-12-14T09:12:32Z",
+      "published_at": "2026-12-14T03:40:17Z",
+      "newsletter_campaign_id": 2
+    },
+    {
+      "id": 3,
+      "slug": "entropy",
+      "title": "Entropy",
+      "description": "Most explanations of entropy show you this:  \r\nH(p) = -Σ p·log₂(p)  and expect you to just accept it.  \r\nI built an interactive version instead - drag sliders,split real data,watch the math happen live.",
+      "github_url": "https://ypanjwani.github.io/EntropyExplainer/",
+      "category": "ML maths",
+      "tags": [
+        "entropy",
+        "ml",
+        "maths",
+        "decision tree"
+      ],
+      "thumbnail": "/static/thumbnails/3.png",
+      "thumbnail_source": "upload",
+      "preview": null,
+      "status": "published",
+      "created_at": "2026-12-14T07:59:53Z",
+      "updated_at": "2026-12-14T09:14:19Z",
+      "published_at": "2026-12-14T07:59:53Z",
+      "newsletter_campaign_id": null,
+      "newsletter_sent_at": null
+    },
+    {
+      "id": 4,
+      "slug": "gini-impurity",
+      "title": "Gini Impurity",
+      "description": "Want to actually understand Gini impurity - not just memorize the formula, but see how decision trees use it? I put together a full interactive breakdown: drag sliders, build a tree one split at a time, and watch every step play out visually.",
+      "github_url": "https://ypanjwani.github.io/GiniImpurity-Explainer/",
+      "category": "ML maths",
+      "tags": [
+        "gini",
+        "ml",
+        "maths",
+        "decision tree"
+      ],
+      "thumbnail": "/static/thumbnails/4.png",
+      "thumbnail_source": "upload",
+      "preview": null,
+      "status": "published",
+      "created_at": "2026-12-14T10:08:24Z",
+      "updated_at": "2026-12-14T10:08:24Z",
+      "published_at": "2026-12-14T10:08:24Z",
+      "newsletter_campaign_id": null,
+      "newsletter_sent_at": null
+    }
+  ]
+}

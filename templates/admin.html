@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin · Articles</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Articles <span class="badge-local">local admin</span></h1>
+    <a href="/" target="_blank" rel="noopener">View site ↗</a>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">New article</h2>
+      <form id="article-form" novalidate>
+        <p class="error form-error" data-error-for="form"></p>
+
+        <label class="field">
+          <span>Title <small class="counter" data-for="title"></small></span>
+          <input name="title" maxlength="120" required>
+          <p class="error" data-error-for="title"></p>
+        </label>
+
+        <label class="field">
+          <span>Description <small class="counter" data-for="description"></small></span>
+          <textarea name="description" rows="4" maxlength="300" required></textarea>
+          <p class="error" data-error-for="description"></p>
+        </label>
+
+        <label class="field">
+          <span>GitHub Pages link</span>
+          <input name="github_url" type="url" placeholder="https://yourname.github.io/article/" required>
+          <p class="error" data-error-for="github_url"></p>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Category</span>
+            <input name="category" list="category-list" maxlength="50" autocomplete="off" required>
+            <datalist id="category-list"></datalist>
+            <p class="error" data-error-for="category"></p>
+          </label>
+          <label class="field">
+            <span>Tags <small>comma-separated</small></span>
+            <input name="tags" placeholder="transformers, attention">
+            <p class="error" data-error-for="tags"></p>
+          </label>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <span>Image <small>png/jpg/gif/webp · 2 MB · optional</small></span>
+            <input name="image" type="file" accept=".png,.jpg,.jpeg,.gif,.webp">
+            <img class="media-preview" id="image-preview" alt="" hidden>
+            <p class="hint" id="image-hint">No image → uses the page's og:image, else a placeholder.</p>
+            <p class="error" data-error-for="image"></p>
+          </div>
+          <div class="field">
+            <span>Preview <small>gif/mp4/webm · 5 MB · optional</small></span>
+            <input name="preview" type="file" accept=".gif,.mp4,.webm">
+            <div id="preview-media"></div>
+            <label class="check" id="remove-preview-wrap" hidden>
+              <input type="checkbox" name="remove_preview" value="true"> Remove current preview
+            </label>
+            <p class="error" data-error-for="preview"></p>
+          </div>
+        </div>
+
+        <fieldset class="field status">
+          <legend>Status</legend>
+          <label><input type="radio" name="status" value="draft" checked> Draft</label>
+          <label><input type="radio" name="status" value="published"> Published</label>
+          <p class="error" data-error-for="status"></p>
+        </fieldset>
+
+        <p class="hint" id="slug-hint" hidden></p>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submit-btn">Create article</button>
+          <button type="button" class="btn" id="cancel-btn" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-title">
+      <h2 id="list-title">All articles <small id="count"></small></h2>
+      <ul class="article-list" id="article-list"></ul>
+      <p class="empty" id="empty" hidden>No articles yet. Create the first one.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

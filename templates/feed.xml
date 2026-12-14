@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>{{ site.name }}</title>
+    <link>{{ site_url }}/</link>
+    <description>{{ site.description }}</description>
+    <language>en</language>
+    <atom:link href="{{ site_url }}/feed.xml" rel="self" type="application/rss+xml"/>
+    {%- if last_build %}
+    <lastBuildDate>{{ last_build }}</lastBuildDate>
+    {%- endif %}
+    <image>
+      <url>{{ absolute_url("/static/thumbnails/placeholder.png") }}</url>
+      <title>{{ site.name }}</title>
+      <link>{{ site_url }}/</link>
+    </image>
+    {%- for item in items %}
+    <item>
+      <title>{{ item.title }}</title>
+      <link>{{ item.github_url }}</link>
+      <guid isPermaLink="false">{{ item.guid }}</guid>
+      <pubDate>{{ item.pub_date }}</pubDate>
+      <description>{{ item.description }}</description>
+      <category>{{ item.category }}</category>
+      {%- for t in item.tags %}
+      <category>{{ t }}</category>
+      {%- endfor %}
+      <media:content url="{{ item.image }}" medium="image" type="{{ item.image_type }}"/>
+      <media:thumbnail url="{{ item.image }}"/>
+      {%- if item.enclosure_length %}
+      <enclosure url="{{ item.image }}" length="{{ item.enclosure_length }}" type="{{ item.image_type }}"/>
+      {%- endif %}
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>
